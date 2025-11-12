@@ -6,13 +6,11 @@ import androidx.lifecycle.MutableLiveData
 
 class TotalViewModel: ViewModel() {
     private val _total = MutableLiveData<Int>()
-    val total: LiveData<Int>
-        get() = _total
-
+    val total: LiveData<Int> = _total
     init {
-        _total.value = 0
+        _total.postValue(0)
     }
     fun incrementTotal() {
-        _total.value = (_total.value ?: 0) + 1
+        _total.postValue(_total.value?.plus(1))
     }
 }
